@@ -85,6 +85,8 @@ type MapCanvasProps = {
   fitViewMaxZoom?: number;
   /** The sample map always opens at the same zoom, instead of restoring a saved view. */
   restoreViewport?: boolean;
+  /** Lets the wheel scroll the surrounding page instead of zooming. Pinch and the zoom buttons still zoom. */
+  scrollsPage?: boolean;
 };
 
 export function MapCanvas(props: MapCanvasProps) {
@@ -126,6 +128,7 @@ function MapCanvasInner({
   legendLabel = "Legend",
   fitViewMaxZoom = 1,
   restoreViewport = true,
+  scrollsPage = false,
 }: MapCanvasProps) {
   const flow = useReactFlow();
   const [initialViewport] = useState(() => (restoreViewport ? savedViewport(projectId) : null));
@@ -252,6 +255,8 @@ function MapCanvasInner({
           nodesConnectable={false}
           selectNodesOnDrag={false}
           zoomOnDoubleClick={false}
+          zoomOnScroll={!scrollsPage}
+          preventScrolling={!scrollsPage}
           snapToGrid
           snapGrid={[8, 8]}
           minZoom={0.2}

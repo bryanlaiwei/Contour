@@ -440,6 +440,7 @@ export function SampleMap() {
         legendLabel="Legend"
         fitViewMaxZoom={0.83}
         restoreViewport={false}
+        scrollsPage
         actions={actions}
         onMoveFeature={(featureId, drop) => {
           setBoards((current) => {

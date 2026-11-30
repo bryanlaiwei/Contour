@@ -27,7 +27,24 @@ export function SignIn({ onSignIn }: { onSignIn: () => Promise<string | null> })
           </p>
         </section>
 
-        <section className="mt-14" aria-labelledby="setup-heading">
+        <section className="mt-14" aria-labelledby="guide-heading">
+          <h2 id="guide-heading" className="text-sm font-medium text-zinc-500">
+            On the map
+          </h2>
+          <div className="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200">
+            <SampleMap />
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-6 border-t border-zinc-100 p-5 sm:grid-cols-2">
+              {mapNotes.map((note) => (
+                <li key={note.title}>
+                  <h3 className="text-sm font-semibold text-zinc-900">{note.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-600">{note.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mt-14 pb-12" aria-labelledby="setup-heading">
           <h2 id="setup-heading" className="text-sm font-medium text-zinc-500">
             Setup
           </h2>
@@ -76,23 +93,6 @@ export function SignIn({ onSignIn }: { onSignIn: () => Promise<string | null> })
               how to use Contour
             </a>.
           </p>
-        </section>
-
-        <section className="mt-14 pb-12" aria-labelledby="guide-heading">
-          <h2 id="guide-heading" className="text-sm font-medium text-zinc-500">
-            On the map
-          </h2>
-          <div className="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200">
-            <SampleMap />
-            <ul className="grid grid-cols-1 gap-x-10 gap-y-6 border-t border-zinc-100 p-5 sm:grid-cols-2">
-              {mapNotes.map((note) => (
-                <li key={note.title}>
-                  <h3 className="text-sm font-semibold text-zinc-900">{note.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-600">{note.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </section>
       </div>
     </div>
